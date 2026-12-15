@@ -1,6 +1,7 @@
 ---
 name: claude-usage-limit-fix
-version: 1.3.2
+metadata:
+  version: "1.3.2"
 description: Claude / Claude Code 额度用得太快、token 烧太多、很快触顶限流、会话越聊越贵、子智能体偷偷用 Opus、长会话不换新、agent 空转不停、需求没问清就开工导致返工时使用。Fix Claude usage running out too fast, hitting limits early, burning tokens, runaway long sessions, expensive subagents, idle agents. 含选模型、会话卫生、大用量预测、终止空跑、防错钩子、每周复盘。
 ---
 
@@ -30,9 +31,9 @@ description: Claude / Claude Code 额度用得太快、token 烧太多、很快�
 4. 下一步：一个最小动作
 
 ## 〇、先问清需求，再动手
-需求没问清就开工，是最贵的浪费。**对象、用途、范围、验收（如「高赞」到底多少赞）、形式，缺 2 项以上先问，不开工。**
+先查已有资料。只有缺口会改变业务结论、范围、验收或授权且无法自行核实时，才集中询问，并继续不依赖答案的工作。可回退的实现选择自行决定。
 
-**怎么问：** 一条消息问完，最多 3 个问题，每题 2–3 个选项，第一个标（建议），对方回 1 或 2 即可；能推断的不问，写出假设请对方确认；派 agent 前把对象和验收标准写进派活说明；先做一两条最小样本确认方向，再批量做。
+委派前写清对象和验收条件。批量任务先内部验证小样，用户要求先审时等待确认。预算、外发和不可逆操作继续遵守授权限制。
 
 ## 一、会话卫生与快速交接
 每回复一次，整段对话都要重读一遍，所以「会话别太长」比「少派 agent」更省。
