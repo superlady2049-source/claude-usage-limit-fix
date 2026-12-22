@@ -7,13 +7,17 @@ Claude usage running out too fast? A drop-in Claude Code skill: model routing, s
 ## 安装
 
 ```bash
-mkdir -p ~/.claude/skills/claude-usage-limit-fix ~/.claude/hooks
-B=https://raw.githubusercontent.com/superlady2049-source/claude-usage-limit-fix/main
-curl -L $B/SKILL.md -o ~/.claude/skills/claude-usage-limit-fix/SKILL.md
+mkdir -p ~/.claude/skills
+git clone --depth 1 https://github.com/superlady2049-source/claude-usage-limit-fix.git ~/.claude/skills/claude-usage-limit-fix
+
 # 可选：防错钩子（派 general-purpose 不写模型就拦截），配置方法见 references/hook-guide.md
-curl -L $B/hooks/agent_model_gate.py -o ~/.claude/hooks/agent_model_gate.py
-curl -L $B/hooks/session_start_reminder.py -o ~/.claude/hooks/session_start_reminder.py
+mkdir -p ~/.claude/hooks
+cp ~/.claude/skills/claude-usage-limit-fix/hooks/*.py ~/.claude/hooks/
 ```
+
+以后更新：`git -C ~/.claude/skills/claude-usage-limit-fix pull`，用了钩子的再执行一次上面的 `cp`。
+
+**v1.3.2 及以前按旧命令装过的：** 旧命令只下载了主文件，缺 `references/` 和 `templates/`。先把原来的 `~/.claude/skills/claude-usage-limit-fix` 文件夹移到别处，再按上面重装。
 
 ## 交接模板
 
@@ -22,6 +26,7 @@ curl -L $B/hooks/session_start_reminder.py -o ~/.claude/hooks/session_start_remi
 ## 版本历史
 - v1.0：初版（选模型、会话卫生、大用量预测、终止空跑、防错钩子、复盘）。
 - v1.1：新增触发/不触发条件、4 行默认输出、证据分级、FAQ、示例。效果尚未被证明，仅有初步实测（单一环境、样本小）。
+- v1.3.3：修正安装命令（旧命令漏了参考文件和交接模板）；按 Claude 5.6 更新选模型：先用 Haiku 5.5、默认思考强度 medium、Explore 要写明模型。
 - v1.3.2：新增「已有脚本的活直接在终端跑、计数先写脚本」，不派模型去启动脚本或读原文数数。
 - v1.3.1：取消单个 agent 的硬停线（半路强停会交回半成品），改为「提醒线只告知、确认线先交方案」；新增「评审少走弯路」：先写 90 分评分表、自报结果用真实数据复核、规则冲突即 bug、测试脚本防误判。
 - v1.3.0：测试和检查交给脚本；长命令不放进子智能体里跑；用量上限改为预估、不强停，新增修复类任务估算法。

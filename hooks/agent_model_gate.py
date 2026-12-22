@@ -20,7 +20,7 @@ except Exception:
     pass
 if t in ("general-purpose", "claude") and not m:
     sys.stderr.write("拦截：派 general-purpose 必须显式写 model（取数/检查/截图用 haiku 或 sonnet，开发/因果分析才用 opus）。"
-                     "有专用 agent（如 Explore）的活请用专用的。")
+                     "有专用 agent 的活请用专用的；用 Explore 找文件时也写 model: haiku，否则它跟随主会话模型。")
     sys.exit(2)
 if t in ("general-purpose", "claude") and m in ("opus", "fable"):
     if "【理由】" not in (i.get("prompt") or ""):

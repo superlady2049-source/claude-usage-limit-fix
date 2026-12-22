@@ -1,6 +1,6 @@
 ---
 name: claude-usage-limit-fix
-version: 1.3.2
+version: 1.3.3
 description: Claude / Claude Code 额度用得太快、token 烧太多、很快触顶限流、会话越聊越贵、子智能体偷偷用 Opus、长会话不换新、agent 空转不停、需求没问清就开工导致返工时使用。Fix Claude usage running out too fast, hitting limits early, burning tokens, runaway long sessions, expensive subagents, idle agents. 含选模型、会话卫生、大用量预测、终止空跑、防错钩子、每周复盘。
 ---
 
@@ -55,13 +55,15 @@ description: Claude / Claude Code 额度用得太快、token 烧太多、很快�
 
 | 活儿 | 用谁 |
 |---|---|
-| 取数、找文件、批量检查、跑脚本、截图、改文字 | 最小档（Haiku），不够再中档（Sonnet） |
+| 取数、找文件、批量检查、跑脚本、截图、改文字 | 先用最小档（Haiku），不够再升中档（Sonnet） |
 | 开发、因果分析、较难判断 | 最强档（Opus） |
 | 上线前最后一轮评审 | 最贵档，只看精选材料 |
 
+- 【官方规则】2026-12 官方 API 单价：Haiku 5.5 约为 Sonnet 5.6 的 1/20、Opus 5.6 的 1/40（单次输入不超过 10 万 token；超过后 Haiku 涨到 5 倍）。价格会变，以官方定价页为准。
+- 【官方规则】内置的 Explore 子智能体默认跟随主会话的模型：主会话开着 Opus，它也用 Opus。派它找文件时写明 `model: haiku`。
 - 混合任务拆两步：便宜模型先抽不超过 6,000 字的事实包，贵模型只读事实包。【经验规则】
 - 【官方规则】子智能体模型优先级：派活时的 `model` 参数 ＞ 子智能体定义里的 model ＞ 环境变量 `CLAUDE_CODE_SUBAGENT_MODEL` ＞ 主会话模型。环境变量挡不住显式指定的贵模型。硬挡：设 `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`（官方说明，需较新版本，需要贵模型的活也会被压低）；或按活分级，用防错钩子（`references/hook-guide.md`）。
-- 不默认开高强度推理（effort high/xhigh/max）；联网搜索先用标准档。
+- 不默认开高强度推理（effort high/xhigh/max）。Opus 5.6、Sonnet 5.6、Haiku 5.5 的 API 默认强度是 medium，先用默认，结果不够好再升；联网搜索先用标准档。
 
 ## 三、主动终止空跑
 **六种情形：** ① agent 已交回结果还挂着后台任务；② 30 分钟没进展；③ 同一失败动作重试超 2 次；④ 在等外部条件却还在轮询；⑤ 测试服务、容器用完没关；⑥ 会话超 6 小时仍在聊无关新话题（均为【经验规则】）。
